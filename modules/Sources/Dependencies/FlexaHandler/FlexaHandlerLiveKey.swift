@@ -9,12 +9,17 @@ import Foundation
 import ComposableArchitecture
 import Combine
 import UserDefaults
+#if canImport(Flexa)
 import Flexa
+#endif
 import ZcashLightClientKit
 import PartnerKeys
 import CryptoKit
 import Generated
 import UIKit
+
+#if canImport(Flexa)
+// MARK: - Full Flexa SDK Implementation
 
 /// This is a quick fix for Flexa changing the balances of the account from an expected value to 0.
 var accountHashInMemoryUUID = UUID()
@@ -36,7 +41,7 @@ public struct FlexaTransaction: Equatable {
     public let amount: Zatoshi
     public let address: String
     public let commerceSessionId: String
-    
+
     public init(amount: Zatoshi, address: String, commerceSessionId: String) {
         self.amount = amount
         self.address = address
@@ -58,12 +63,12 @@ extension FlexaHandlerClient: DependencyKey {
             },
             open: {
                 accountHashInMemoryUUID = UUID()
-                
+
                 if !isPrepared.value {
                     FlexaHandlerClient.prepare()
                     isPrepared.value = true
                 }
-                
+
                 onTransactionRequest.send(nil)
                 Flexa.sections([.spend])
                     .assetAccounts(
@@ -89,7 +94,7 @@ extension FlexaHandlerClient: DependencyKey {
                             guard let amount = formatter.number(from: transaction.amount) else {
                                 return nil
                             }
-                            
+
                             let zatoshi = amount.doubleValue * 100_000_000
                             let amountZatoshi = Zatoshi(Int64(zatoshi))
 
@@ -97,7 +102,7 @@ extension FlexaHandlerClient: DependencyKey {
                             guard transaction.destinationAddress.contains(Constants.zecHash) else {
                                 return nil
                             }
-                            
+
                             // parse the address
                             guard let parsedAddress = transaction.destinationAddress.split(separator: ":").last else {
                                 return nil
@@ -165,7 +170,7 @@ private extension FlexaHandlerClient {
             )
         ]
     }
-    
+
     static func prepare() {
         guard let flexaPublishableKey = PartnerKeys.flexaPublishableKey else {
             return
@@ -179,3 +184,33 @@ private extension FlexaHandlerClient {
         )
     }
 }
+
+#else
+// MARK: - Stub Implementation (Flexa SDK not available)
+
+public struct FlexaTransaction: Equatable {
+    public let amount: Zatoshi
+    public let address: String
+    public let commerceSessionId: String
+
+    public init(amount: Zatoshi, address: String, commerceSessionId: String) {
+        self.amount = amount
+        self.address = address
+        self.commerceSessionId = commerceSessionId
+    }
+}
+
+extension FlexaHandlerClient: DependencyKey {
+    public static let liveValue = FlexaHandlerClient(
+        prepare: { },
+        open: { },
+        onTransactionRequest: { Just(nil).eraseToAnyPublisher() },
+        clearTransactionRequest: { },
+        transactionSent: { _, _ in },
+        updateBalance: { _, _ in },
+        flexaAlert: { _, _ in },
+        signOut: { }
+    )
+}
+
+#endif

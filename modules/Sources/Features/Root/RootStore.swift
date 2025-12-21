@@ -20,7 +20,8 @@ import Utils
 import UserDefaults
 import ExchangeRate
 import FlexaHandler
-import Flexa
+// REMOVED: Flexa SDK import (feature disabled)
+// import Flexa
 import AutolockHandler
 import UIComponents
 import LocalAuthenticationHandler
@@ -57,7 +58,8 @@ public struct Root {
     let SynchronizerCancelId = UUID()
     let WalletConfigCancelId = UUID()
     let DidFinishLaunchingId = UUID()
-    let CancelFlexaId = UUID()
+    // REMOVED: Flexa cancel ID
+    // let CancelFlexaId = UUID()
 
     @ObservableState
     public struct State {
@@ -195,9 +197,10 @@ public struct Root {
         case deeplinkWarning(DeeplinkWarning.Action)
         case destination(DestinationAction)
         case exportLogs(ExportLogs.Action)
-        case flexaOnTransactionRequest(FlexaTransaction?)
-        case flexaOpenRequest
-        case flexaTransactionFailed(String)
+        // REMOVED: Flexa actions (feature disabled)
+        // case flexaOnTransactionRequest(FlexaTransaction?)
+        // case flexaOpenRequest
+        // case flexaTransactionFailed(String)
         case home(Home.Action)
         case initialization(InitializationAction)
         case notEnoughFreeSpace(NotEnoughFreeSpace.Action)
@@ -291,7 +294,8 @@ public struct Root {
     @Dependency(\.derivationTool) var derivationTool
     @Dependency(\.diskSpaceChecker) var diskSpaceChecker
     @Dependency(\.exchangeRate) var exchangeRate
-    @Dependency(\.flexaHandler) var flexaHandler
+    // REMOVED: Flexa handler dependency (feature disabled)
+    // @Dependency(\.flexaHandler) var flexaHandler
     @Dependency(\.localAuthentication) var localAuthentication
     @Dependency(\.mainQueue) var mainQueue
     @Dependency(\.mnemonic) var mnemonic

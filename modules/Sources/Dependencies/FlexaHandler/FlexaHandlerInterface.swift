@@ -8,7 +8,9 @@
 import Foundation
 import ComposableArchitecture
 import Combine
+#if canImport(Flexa)
 import Flexa
+#endif
 import ZcashLightClientKit
 
 extension DependencyValues {

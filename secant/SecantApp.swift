@@ -13,7 +13,8 @@ import SDKSynchronizer
 import Utils
 import Root
 import ZcashSDKEnvironment
-import Flexa
+// REMOVED: Flexa import (feature disabled)
+// import Flexa
 import Models
 
 @main
@@ -46,9 +47,10 @@ struct SecantApp: App {
                 appDelegate.scheduleSchedulerBackgroundTask()
             }
             .onOpenURL { url in
-                if featureFlags.flexa {
-                    Flexa.processUniversalLink(url: url)
-                }
+                // REMOVED: Flexa URL handling (feature disabled)
+                // if featureFlags.flexa {
+                //     Flexa.processUniversalLink(url: url)
+                // }
             }
         }
     }
@@ -93,7 +95,7 @@ extension SecantApp {
         $featureFlags.withLock {
             $0 = FeatureFlags(
                 appLaunchBiometric: true,
-                flexa: true,
+                // REMOVED: flexa: true (feature disabled)
                 sendingScreen: true
             )
         }
@@ -101,7 +103,7 @@ extension SecantApp {
         $featureFlags.withLock {
             $0 = FeatureFlags(
                 appLaunchBiometric: true,
-                flexa: true,
+                // REMOVED: flexa: true (feature disabled)
                 sendingScreen: true
             )
         }

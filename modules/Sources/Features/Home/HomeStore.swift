@@ -118,9 +118,10 @@ public struct Home {
         case transactionList(TransactionList.Action)
         case walletAccountTapped(WalletAccount)
         case walletBalances(WalletBalances.Action)
-        
+
         // more actions
-        case flexaTapped
+        // REMOVED: Flexa action (feature disabled)
+        // case flexaTapped
     }
     
     @Dependency(\.mainQueue) var mainQueue
@@ -361,8 +362,9 @@ public struct Home {
 
                 // More actions
 
-            case .flexaTapped:
-                return .none
+            // REMOVED: Flexa action handler (feature disabled)
+            // case .flexaTapped:
+            //     return .none
 
             case .walletBalances:
                 return .none

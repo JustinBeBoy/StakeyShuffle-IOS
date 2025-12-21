@@ -110,14 +110,15 @@ extension Root {
                 guard let account = state.selectedWalletAccount else {
                     return .none
                 }
-                
-                // update flexa balance
-                if let accountBalance = latestState.data.accountsBalances[account.id] {
-                    let shieldedBalance = accountBalance.saplingBalance.spendableValue + accountBalance.orchardBalance.spendableValue
-                    let shieldedWithPendingBalance = accountBalance.saplingBalance.total() + accountBalance.orchardBalance.total()
 
-                    flexaHandler.updateBalance(shieldedWithPendingBalance, shieldedBalance)
-                }
+                // REMOVED: Flexa balance update (feature disabled)
+                // // update flexa balance
+                // if let accountBalance = latestState.data.accountsBalances[account.id] {
+                //     let shieldedBalance = accountBalance.saplingBalance.spendableValue + accountBalance.orchardBalance.spendableValue
+                //     let shieldedWithPendingBalance = accountBalance.saplingBalance.total() + accountBalance.orchardBalance.total()
+                //
+                //     flexaHandler.updateBalance(shieldedWithPendingBalance, shieldedBalance)
+                // }
 
                 // handle possible service unavailability
                 if case .error(let error) = snapshot.syncStatus, checkUnavailableService(error) {
@@ -493,7 +494,8 @@ extension Root {
                 state.isRestoringWallet = false
                 userDefaults.remove(Constants.udIsRestoringWallet)
                 userDefaults.remove(Constants.udLeavesScreenOpen)
-                flexaHandler.signOut()
+                // REMOVED: Flexa sign out (feature disabled)
+                // flexaHandler.signOut()
                 userStoredPreferences.removeAll()
                 try? readTransactionsStorage.resetZashi()
                 if !state.areMetadataPreserved {

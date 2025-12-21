@@ -95,48 +95,49 @@ extension Root {
                 state.$lastAuthenticationTimestamp.withLock { $0 = Int(Date().timeIntervalSince1970) }
                 return .none
 
-            case .flexaOnTransactionRequest(let transaction):
-                guard let transaction else {
-                    return .none
-                }
-                guard let account = state.selectedWalletAccount, let zip32AccountIndex = account.zip32AccountIndex else {
-                    return .none
-                }
-                flexaHandler.clearTransactionRequest()
-                return .run { send in
-                    do {
-                        if await !localAuthentication.authenticate() {
-                            return
-                        }
-
-                        // get a proposal
-                        let recipient = try Recipient(transaction.address, network: zcashSDKEnvironment.network.networkType)
-                        let proposal = try await sdkSynchronizer.proposeTransfer(account.id, recipient, transaction.amount, nil)
-
-                        // make the actual send
-                        let storedWallet = try walletStorage.exportWallet()
-                        let seedBytes = try mnemonic.toSeed(storedWallet.seedPhrase.value())
-                        let network = zcashSDKEnvironment.network.networkType
-                        let spendingKey = try derivationTool.deriveSpendingKey(seedBytes, zip32AccountIndex, network)
-                        
-                        let result = try await sdkSynchronizer.createProposedTransactions(proposal, spendingKey)
-                        
-                        switch result {
-                        case .partial, .failure:
-                            await send(.flexaTransactionFailed(L10n.Partners.Flexa.transactionFailedMessage))
-                        case .success(let txIds), .grpcFailure(let txIds):
-                            if let txId = txIds.first {
-                                flexaHandler.transactionSent(transaction.commerceSessionId, txId)
-                            }
-                        }
-                    } catch {
-                        await send(.flexaTransactionFailed(error.localizedDescription))
-                    }
-                }
-                
-            case .flexaTransactionFailed(let message):
-                flexaHandler.flexaAlert(L10n.Partners.Flexa.transactionFailedTitle, message)
-                return .none
+            // REMOVED: Flexa transaction handling (feature disabled)
+            // case .flexaOnTransactionRequest(let transaction):
+            //     guard let transaction else {
+            //         return .none
+            //     }
+            //     guard let account = state.selectedWalletAccount, let zip32AccountIndex = account.zip32AccountIndex else {
+            //         return .none
+            //     }
+            //     flexaHandler.clearTransactionRequest()
+            //     return .run { send in
+            //         do {
+            //             if await !localAuthentication.authenticate() {
+            //                 return
+            //             }
+            //
+            //             // get a proposal
+            //             let recipient = try Recipient(transaction.address, network: zcashSDKEnvironment.network.networkType)
+            //             let proposal = try await sdkSynchronizer.proposeTransfer(account.id, recipient, transaction.amount, nil)
+            //
+            //             // make the actual send
+            //             let storedWallet = try walletStorage.exportWallet()
+            //             let seedBytes = try mnemonic.toSeed(storedWallet.seedPhrase.value())
+            //             let network = zcashSDKEnvironment.network.networkType
+            //             let spendingKey = try derivationTool.deriveSpendingKey(seedBytes, zip32AccountIndex, network)
+            //
+            //             let result = try await sdkSynchronizer.createProposedTransactions(proposal, spendingKey)
+            //
+            //             switch result {
+            //             case .partial, .failure:
+            //                 await send(.flexaTransactionFailed(L10n.Partners.Flexa.transactionFailedMessage))
+            //             case .success(let txIds), .grpcFailure(let txIds):
+            //                 if let txId = txIds.first {
+            //                     flexaHandler.transactionSent(transaction.commerceSessionId, txId)
+            //                 }
+            //             }
+            //         } catch {
+            //             await send(.flexaTransactionFailed(error.localizedDescription))
+            //         }
+            //     }
+            //
+            // case .flexaTransactionFailed(let message):
+            //     flexaHandler.flexaAlert(L10n.Partners.Flexa.transactionFailedTitle, message)
+            //     return .none
 
             default:
                 return .none

@@ -90,7 +90,8 @@ public struct Settings {
         case fetchDataForTxid(String)
         case onAppear
         case path(StackActionOf<Path>)
-        case payWithFlexaTapped
+        // REMOVED: Flexa action (feature disabled)
+        // case payWithFlexaTapped
         case sendUsFeedbackTapped
         case whatsNewTapped
     }
@@ -156,8 +157,9 @@ public struct Settings {
                 state.isInRecoverFundsMode = true
                 return .none
 
-            case .payWithFlexaTapped:
-                return .none
+            // REMOVED: Flexa action handler (feature disabled)
+            // case .payWithFlexaTapped:
+            //     return .none
 
             case .enableEnhanceTransactionMode:
                 state.txidToEnhance = ""

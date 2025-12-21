@@ -58,18 +58,19 @@ extension Root {
                     .send(.loadUserMetadata),
                     .send(.fetchTransactionsForTheSelectedAccount)
                 )
-                
-                // MARK: - Flexa
 
-            case .flexaOpenRequest:
-                flexaHandler.open()
-                return .publisher {
-                    flexaHandler.onTransactionRequest()
-                        .map(Root.Action.flexaOnTransactionRequest)
-                        .receive(on: mainQueue)
-                }
-                .cancellable(id: CancelFlexaId, cancelInFlight: true)
-                
+                // REMOVED: Flexa integration (feature disabled)
+                // // MARK: - Flexa
+                //
+                // case .flexaOpenRequest:
+                //     flexaHandler.open()
+                //     return .publisher {
+                //         flexaHandler.onTransactionRequest()
+                //             .map(Root.Action.flexaOnTransactionRequest)
+                //             .receive(on: mainQueue)
+                //     }
+                //     .cancellable(id: CancelFlexaId, cancelInFlight: true)
+
                 // MARK: - Currency Conversion Setup
                 
             case .currencyConversionSetup(.skipTapped), .currencyConversionSetup(.enableTapped):
@@ -100,9 +101,10 @@ extension Root {
                 state.path = .scanCoordFlow
                 return .none
 
-            case .home(.flexaTapped), .settings(.payWithFlexaTapped):
-                return .send(.flexaOpenRequest)
-                
+            // REMOVED: Flexa routing (feature disabled)
+            // case .home(.flexaTapped), .settings(.payWithFlexaTapped):
+            //     return .send(.flexaOpenRequest)
+
             case .home(.addKeystoneHWWalletTapped):
                 state.addKeystoneHWWalletCoordFlowState = .initial
                 state.path = .addKeystoneHWWalletCoordFlow

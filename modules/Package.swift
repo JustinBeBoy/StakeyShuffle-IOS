@@ -7,7 +7,7 @@ let package = Package(
     name: "modules",
     defaultLocalization: "en",
     platforms: [
-        .iOS(.v16)
+        .iOS("16.4")
     ],
     products: [
         .library(name: "About", targets: ["About"]),
@@ -102,11 +102,12 @@ let package = Package(
         .package(url: "https://github.com/pointfreeco/swift-url-routing", from: "0.6.2"),
         .package(url: "https://github.com/zcash-hackworks/MnemonicSwift", from: "2.2.5"),
         .package(url: "https://github.com/Electric-Coin-Company/zcash-swift-wallet-sdk", from: "2.4.1"),
-        .package(url: "https://github.com/flexa/flexa-ios.git", exact: "1.0.9"),
+        // REMOVED: Flexa integration - incompatible with Xcode 16.2
+        // .package(url: "https://github.com/flexa/flexa-ios.git", exact: "1.0.9"),
         .package(url: "https://github.com/pacu/zcash-swift-payment-uri", from: "1.0.0"),
         .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.1"),
         .package(url: "https://github.com/KeystoneHQ/keystone-sdk-ios/", from: "0.0.1"),
-        .package(url: "https://github.com/mgriebling/BigDecimal.git", from: Version(stringLiteral: "2.2.3"))
+        .package(url: "https://github.com/mgriebling/BigDecimal.git", from: "3.0.2"),
     ],
     targets: [
         .target(
@@ -410,7 +411,8 @@ let package = Package(
                 "UserDefaults",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 .product(name: "ZcashLightClientKit", package: "zcash-swift-wallet-sdk"),
-                .product(name: "Flexa", package: "flexa-ios")
+                // REMOVED: Flexa SDK dependency
+                // .product(name: "Flexa", package: "flexa-ios")
             ],
             path: "Sources/Dependencies/FlexaHandler"
         ),
@@ -869,7 +871,8 @@ let package = Package(
                 "WhatsNew",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 .product(name: "ZcashLightClientKit", package: "zcash-swift-wallet-sdk"),
-                .product(name: "Flexa", package: "flexa-ios")
+                // REMOVED: Flexa SDK dependency
+                // .product(name: "Flexa", package: "flexa-ios")
             ],
             path: "Sources/Features/Settings"
         ),
