@@ -37,7 +37,7 @@ public struct WalletStorageClient {
     ///   - `WalletStorageError.unsupportedLanguage`:  when mnemonic's language is anything other than English
     ///   - `WalletStorageError.alreadyImported` when valid wallet is already in the storage
     ///   - `WalletStorageError.storageError` when some unrecognized error occurred
-    public let importWallet: (String, BlockHeight?, MnemonicLanguageType, Bool) throws -> Void
+    public var importWallet: (String, BlockHeight?, MnemonicLanguageType, Bool) throws -> Void
     
     /// Load the representation of the wallet from the persistent and secured storage.
     ///
@@ -60,7 +60,7 @@ public struct WalletStorageClient {
     /// - Throws:
     ///   - `WalletStorage.KeychainError.encoding`:  when encoding the wallet's data failed.
     ///   - `WalletStorageError.storageError` when some unrecognized error occurred.
-    public let updateBirthday: (BlockHeight) throws -> Void
+    public var updateBirthday: (BlockHeight) throws -> Void = { _ in }
     
     /// Update the information that user has passed the recovery phrase backup test.
     /// The function doesn't take any parameters, default value is the user hasn't passed the test
@@ -69,7 +69,7 @@ public struct WalletStorageClient {
     /// - Throws:
     ///   - `WalletStorage.KeychainError.encoding`:  when encoding the wallet's data failed.
     ///   - `WalletStorageError.storageError` when some unrecognized error occurred.
-    public let markUserPassedPhraseBackupTest: (Bool) throws -> Void
+    public var markUserPassedPhraseBackupTest: (Bool) throws -> Void = { _ in }
     
     /// Use carefully: deletes the stored wallet.
     /// There's no fate but what we make for ourselves - Sarah Connor.

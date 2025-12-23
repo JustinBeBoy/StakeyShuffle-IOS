@@ -104,7 +104,8 @@ let package = Package(
         .package(url: "https://github.com/Electric-Coin-Company/zcash-swift-wallet-sdk", from: "2.4.1"),
         // REMOVED: Flexa integration - incompatible with Xcode 16.2
         // .package(url: "https://github.com/flexa/flexa-ios.git", exact: "1.0.9"),
-        .package(url: "https://github.com/pacu/zcash-swift-payment-uri", from: "1.0.0"),
+        // DISABLED: Conflicts with BigDecimal 3.0.2 (requires BigDecimal 2.2.3)
+        // .package(url: "https://github.com/pacu/zcash-swift-payment-uri", from: "1.0.0"),
         .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.1"),
         .package(url: "https://github.com/KeystoneHQ/keystone-sdk-ios/", from: "0.0.1"),
         .package(url: "https://github.com/mgriebling/BigDecimal.git", from: "3.0.2"),
@@ -263,6 +264,7 @@ let package = Package(
                 "TransactionDetails",
                 "TransactionsManager",
                 "UIComponents",
+                "URIParser",
                 "UserMetadataProvider",
                 "Utils",
                 "WalletBirthday",
@@ -635,7 +637,7 @@ let package = Package(
                 "ZcashSDKEnvironment",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 .product(name: "ZcashLightClientKit", package: "zcash-swift-wallet-sdk"),
-                .product(name: "ZcashPaymentURI", package: "zcash-swift-payment-uri")
+                // .product(name: "ZcashPaymentURI", package: "zcash-swift-payment-uri")
             ],
             path: "Sources/Features/RequestZec"
         ),
@@ -736,7 +738,7 @@ let package = Package(
                 "UIComponents",
                 "Utils",
                 "ZcashSDKEnvironment",
-                .product(name: "ZcashPaymentURI", package: "zcash-swift-payment-uri"),
+                // .product(name: "ZcashPaymentURI", package: "zcash-swift-payment-uri"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 .product(name: "ZcashLightClientKit", package: "zcash-swift-wallet-sdk"),
                 .product(name: "KeystoneSDK", package: "keystone-sdk-ios")
@@ -820,6 +822,7 @@ let package = Package(
                 "Scan",
                 "SDKSynchronizer",
                 "UIComponents",
+                "URIParser",
                 "UserPreferencesStorage",
                 "Utils",
                 "WalletBalances",
@@ -1074,7 +1077,7 @@ let package = Package(
             dependencies: [
                 "DerivationTool",
                 "Models",
-                .product(name: "ZcashPaymentURI", package: "zcash-swift-payment-uri"),
+                // .product(name: "ZcashPaymentURI", package: "zcash-swift-payment-uri"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 .product(name: "ZcashLightClientKit", package: "zcash-swift-wallet-sdk")
             ],

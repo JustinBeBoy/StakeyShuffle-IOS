@@ -31,6 +31,8 @@ import Generated
 public struct SwapAndPay {
     @ObservableState
     public struct State {
+        public typealias Decimal = Foundation.Decimal
+
         public var SwapAssetsCancelId = UUID()
         public var ABCancelId = UUID()
         public var QRCancelId = UUID()
@@ -77,7 +79,7 @@ public struct SwapAndPay {
         public var slippageInSheet: Decimal = 1.0
         public var selectedSlippageChip = 0
         @Shared(.inMemory(.selectedWalletAccount)) public var selectedWalletAccount: WalletAccount? = nil
-        @Shared(.inMemory(.swapAPIAccess)) var swapAPIAccess: WalletStorage.SwapAPIAccess = .direct
+        @Shared(.inMemory(.swapAPIAccess)) public var swapAPIAccess: WalletStorage.SwapAPIAccess = .direct
         @Shared(.inMemory(.swapAssets)) public var swapAssets: IdentifiedArrayOf<SwapAsset> = []
         public var swapAssetFailedCounter = 0
         public var swapAssetFailedWithRetry: Bool? = nil

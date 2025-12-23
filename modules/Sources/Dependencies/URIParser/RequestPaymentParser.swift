@@ -7,16 +7,19 @@
 
 import Foundation
 import Models
-import ZcashPaymentURI
+// DISABLED: zcash-swift-payment-uri conflicts with BigDecimal 3.0.2
+// import ZcashPaymentURI
 import ZcashLightClientKit
 
 public struct RequestPaymentParser {
-    let network: NetworkType 
+    let network: NetworkType
 
     public enum URIParserError: Error { }
 
+    // DISABLED: ZcashPaymentURI dependency removed
     public func checkRP(_ dataStr: String) -> ParserResult? {
-        try? ZIP321.request(from: dataStr, context: ParserContext.from(networkType: network))
+        // TODO: Re-enable when zcash-swift-payment-uri supports BigDecimal 3.x
+        return nil
     }
 }
 

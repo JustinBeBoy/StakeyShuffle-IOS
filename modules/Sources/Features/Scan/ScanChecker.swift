@@ -8,7 +8,8 @@
 import ComposableArchitecture
 import URIParser
 import ZcashSDKEnvironment
-import ZcashPaymentURI
+// DISABLED: zcash-swift-payment-uri conflicts with BigDecimal 3.0.2
+// import ZcashPaymentURI
 
 import KeystoneHandler
 import KeystoneSDK

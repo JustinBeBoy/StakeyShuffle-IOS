@@ -46,11 +46,11 @@ public struct SDKSynchronizerClient {
     public var transactionStatesFromZcashTransactions: (AccountUUID?, [ZcashTransaction.Overview]) async throws -> IdentifiedArrayOf<TransactionState>
     public var getMemos: (Data) async throws -> [Memo]
     
-    public let getUnifiedAddress: (_ account: AccountUUID) async throws -> UnifiedAddress?
-    public let getTransparentAddress: (_ account: AccountUUID) async throws -> TransparentAddress?
-    public let getSaplingAddress: (_ account: AccountUUID) async throws -> SaplingAddress?
+    public var getUnifiedAddress: (_ account: AccountUUID) async throws -> UnifiedAddress? = { _ in nil }
+    public var getTransparentAddress: (_ account: AccountUUID) async throws -> TransparentAddress? = { _ in nil }
+    public var getSaplingAddress: (_ account: AccountUUID) async throws -> SaplingAddress? = { _ in nil }
     
-    public let getAccountsBalances: () async throws -> [AccountUUID: AccountBalance]
+    public var getAccountsBalances: () async throws -> [AccountUUID: AccountBalance] = { [:] }
     
     public var wipe: () -> AnyPublisher<Void, Error>?
     

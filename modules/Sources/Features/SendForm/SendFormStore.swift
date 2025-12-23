@@ -11,6 +11,7 @@ import ZcashLightClientKit
 import AudioServices
 import Utils
 import Scan
+import URIParser
 import SDKSynchronizer
 import ZcashSDKEnvironment
 import UIComponents
@@ -21,7 +22,8 @@ import WalletBalances
 import NumberFormatter
 import UserPreferencesStorage
 import AddressBookClient
-import ZcashPaymentURI
+// DISABLED: zcash-swift-payment-uri conflicts with BigDecimal 3.0.2
+// import ZcashPaymentURI
 import BalanceBreakdown
 
 @Reducer

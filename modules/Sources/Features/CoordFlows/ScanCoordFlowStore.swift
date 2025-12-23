@@ -8,13 +8,15 @@
 import SwiftUI
 import ComposableArchitecture
 import ZcashLightClientKit
-import ZcashPaymentURI
+// DISABLED: zcash-swift-payment-uri conflicts with BigDecimal 3.0.2
+// import ZcashPaymentURI
 
 import AudioServices
 import Models
 import NumberFormatter
 import ZcashSDKEnvironment
 import SDKSynchronizer
+import URIParser
 
 // Path
 import AddressBook

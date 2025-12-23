@@ -18,7 +18,8 @@ import ZcashLightClientKit
 import Generated
 import ZcashSDKEnvironment
 import Models
-import ZcashPaymentURI
+// DISABLED: zcash-swift-payment-uri conflicts with BigDecimal 3.0.2
+// import ZcashPaymentURI
 import KeystoneHandler
 import KeystoneSDK
 

@@ -32,8 +32,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mgriebling/BigDecimal.git",
       "state" : {
-        "revision" : "c4e8348c7fbc90f29225d5f8681ce33a16ab33a2",
-        "version" : "2.2.3"
+        "revision" : "4414e0e82bb859cf5a2883f9401e7d7cb030f5b1",
+        "version" : "3.0.2"
       }
     },
     {
@@ -41,8 +41,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mgriebling/BigInt.git",
       "state" : {
-        "revision" : "498d4d290658d7c43a24b9e309c321592dc294f2",
-        "version" : "2.0.10"
+        "revision" : "f4c0c41dd681b2c3d770b9a83cb5e0e3e30ee708",
+        "version" : "2.3.0"
       }
     },
     {
@@ -291,7 +291,7 @@
     {
       "identity" : "swift-numerics",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-numerics.git",
+      "location" : "https://github.com/apple/swift-numerics",
       "state" : {
         "revision" : "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
         "version" : "1.1.1"
@@ -412,15 +412,6 @@
       "state" : {
         "revision" : "d108087abc62c5576efc8e49971e932180cf05d4",
         "version" : "0.19.1"
-      }
-    },
-    {
-      "identity" : "zcash-swift-payment-uri",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/pacu/zcash-swift-payment-uri",
-      "state" : {
-        "revision" : "1427a6507033b66a2fc2a13692c7794334b6d582",
-        "version" : "1.0.0"
       }
     },
     {

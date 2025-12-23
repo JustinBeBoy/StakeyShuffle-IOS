@@ -14,9 +14,19 @@ import Generated
 import Utils
 import UIComponents
 import ZcashSDKEnvironment
-import ZcashPaymentURI
+// DISABLED: zcash-swift-payment-uri conflicts with BigDecimal 3.0.2
+// import ZcashPaymentURI
 import Models
 import URIParser
+
+// MARK: - Stub types for ZcashPaymentURI (disabled dependency)
+// Note: Main stubs are in URIParser module, these are RequestZec-specific stubs
+struct ZIP321 {
+    static func request(_ payment: Payment, formattingOptions: FormattingOptions) -> String { return "" }
+}
+struct FormattingOptions {
+    static func useEmptyParamIndex(omitAddressLabel: Bool) -> FormattingOptions { return FormattingOptions() }
+}
 
 @Reducer
 public struct RequestZec {
